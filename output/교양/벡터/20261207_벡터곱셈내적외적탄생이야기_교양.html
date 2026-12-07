@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>벡터의 곱셈이 두 가지인 이유 - 내적과 외적의 탄생 | 학습자료</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.css" />
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.10/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {
+      delimiters: [
+        {left: '$$', right: '$$', display: true},
+        {left: '$', right: '$', display: false},
+        {left: '\\(', right: '\\)', display: false},
+        {left: '\\[', right: '\\]', display: true}
+      ],
+      throwOnError: false
+    });"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css" />
+  <style>
+    :root {
+      --primary: #00897b; --primary-dark: #00695c; --accent: #e53935;
+      --green: #2e7d32; --orange: #e65100;
+      --bg: #f8f9fa; --card: #ffffff; --border: #e0e0e0; --text: #212121; --sub: #616161;
+      --box-blue: #e0f2f1; --box-amber: #fff8e1; --amber-bd: #ffa000;
+      --sol-bg: #f5f5f5; --tip-bg: #e0f2f1;
+      --btn-bg: #eef1f4; --btn-active: #00897b;
+    }
+    body.dark {
+      --bg: #15171a; --card: #1e2227; --border: #363b42; --text: #e4e6e9; --sub: #9aa0a6;
+      --box-blue: #10302c; --box-amber: #38321d; --amber-bd: #b38600;
+      --sol-bg: #23272d; --tip-bg: #10302c;
+      --primary: #4db6ac; --primary-dark: #80cbc4; --btn-bg: #2a2f36; --btn-active: #4db6ac;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Pretendard','Noto Sans KR','Apple SD Gothic Neo',sans-serif; background: var(--bg); color: var(--text); line-height: 1.75; font-size: 16px; transition: background .2s, color .2s; }
+    .toolbar { position: sticky; top: 0; z-index: 50; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; padding: 10px 16px; background: var(--card); border-bottom: 1px solid var(--border); }
+    .toolbar .spacer { flex: 1; }
+    .toolbar a.back, .toolbar button { font-family: inherit; font-size: .9em; cursor: pointer; padding: 7px 14px; border-radius: 8px; border: 1px solid var(--border); background: var(--btn-bg); color: var(--text); text-decoration: none; font-weight: 600; }
+    .toolbar a.back { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .toolbar button:hover { opacity: .85; }
+    .hero { background: linear-gradient(135deg, #00695c 0%, #00897b 60%, #26a69a 100%); color: #fff; padding: 44px 24px 38px; text-align: center; }
+    .hero .tag { display: inline-block; background: rgba(255,255,255,0.18); border-radius: 20px; padding: 4px 16px; font-size: 13px; margin-bottom: 14px; letter-spacing: .04em; }
+    .hero h1 { font-size: clamp(1.4rem, 4vw, 2rem); font-weight: 800; line-height: 1.35; margin-bottom: 10px; }
+    .hero p.sub { font-size: 15px; opacity: .9; max-width: 640px; margin: 0 auto; }
+    .video-card { max-width: 720px; margin: 26px auto 0; background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 16px; display: flex; gap: 16px; align-items: center; box-shadow: 0 2px 10px rgba(0,0,0,0.12); text-align: left; }
+    .video-card a.thumb { flex-shrink: 0; position: relative; display: block; width: 200px; aspect-ratio: 16/9; border-radius: 8px; overflow: hidden; background: #000; }
+    .video-card .thumb img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .video-card .play-icon { position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); width: 48px; height: 48px; background: rgba(229,57,53,0.92); border-radius: 50%; display: flex; align-items: center; justify-content: center; color: #fff; font-size: 18px; }
+    .video-card .info { flex: 1; min-width: 0; color: var(--text); }
+    .video-card .info .v-title { font-weight: 700; font-size: 15px; margin-bottom: 6px; line-height: 1.4; }
+    .video-card .info .v-meta { font-size: 13px; color: var(--sub); margin-bottom: 8px; }
+    .video-card .info .v-link { font-size: 13px; color: var(--primary); word-break: break-all; }
+    @media (max-width: 600px) { .video-card { flex-direction: column; align-items: stretch; } .video-card a.thumb { width: 100%; } }
+    .container { max-width: 880px; margin: 0 auto; padding: 0 16px 60px; }
+    .section-title { font-size: 1.2rem; font-weight: 700; color: var(--primary-dark); margin: 40px 0 16px; padding-left: 12px; border-left: 4px solid var(--primary); }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px; margin-bottom: 18px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); }
+    .summary-list { padding-left: 1.3em; }
+    .summary-list li { margin: 8px 0; }
+    .step-row { display: flex; gap: 12px; align-items: flex-start; margin: 14px 0; }
+    .step-num { flex-shrink: 0; width: 26px; height: 26px; background: var(--primary); color: #fff; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 13px; font-weight: 700; margin-top: 2px; }
+    .step-body { flex: 1; }
+    .step-body .step-title { font-weight: 700; display: block; margin-bottom: 4px; }
+    .quote-card { background: var(--box-blue); border-left: 5px solid var(--primary); border-radius: 0 10px 10px 0; padding: 14px 20px; margin: 12px 0; font-size: .96em; }
+    .quote-card .qt-time { color: var(--sub); font-size: .82em; margin-top: 6px; }
+    .formula-box { background: var(--box-amber); border: 2px solid var(--amber-bd); border-radius: 10px; padding: 16px 22px; margin: 14px 0; text-align: center; }
+    details { margin-top: 10px; }
+    summary { cursor: pointer; display: inline-flex; align-items: center; gap: 6px; background: var(--primary); color: #fff; padding: 6px 18px; border-radius: 20px; font-size: 14px; font-weight: 600; user-select: none; list-style: none; }
+    summary::-webkit-details-marker { display: none; }
+    summary::before { content: "▶ "; font-size: .8em; }
+    details[open] summary::before { content: "▼ "; }
+    .quiz-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px 22px; margin-bottom: 14px; }
+    .quiz-q { font-weight: 700; margin-bottom: 6px; }
+    .quiz-a { margin-top: 10px; background: var(--sol-bg); border-radius: 8px; padding: 12px 16px; }
+    .flash-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px,1fr)); gap: 12px; }
+    .flash-card { background: var(--tip-bg); border-radius: 10px; padding: 14px 16px; font-size: .92em; }
+    .flash-card .fc-term { font-weight: 700; color: var(--primary-dark); margin-bottom: 4px; }
+    .ref-list { padding-left: 1.3em; font-size: .92em; color: var(--sub); }
+    .ref-list li { margin: 6px 0; }
+    .review-box { border: 2px solid var(--green); background: var(--box-blue); border-radius: 12px; padding: 18px 24px; margin: 30px 0 16px; }
+    .review-box .rv-title { font-weight: 700; color: var(--green); margin-bottom: 8px; }
+    .related-box { max-width: 880px; margin: 26px auto 0; padding: 14px 20px; background: var(--box-blue); border: 1px solid var(--border); border-radius: 10px; font-size: .95em; }
+    .related-box .rb-title { font-weight: 700; color: var(--primary-dark); margin-bottom: 6px; }
+    .related-box a { color: var(--primary); text-decoration: none; }
+    .related-box a:hover { text-decoration: underline; }
+    footer { text-align: center; color: var(--sub); font-size: .9em; padding: 30px 16px 10px; }
+    #scrollTopBtn { position: fixed; bottom: 24px; right: 24px; width: 46px; height: 46px; border-radius: 50%; border: none; background: var(--primary); color: #fff; font-size: 1.2em; cursor: pointer; display: none; z-index: 60; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+    @media (max-width: 600px) { .card { padding: 16px; } .hero { padding: 34px 16px 28px; } }
+    @media print { .toolbar, #scrollTopBtn, .video-card .play-icon { display: none !important; } body { background: #fff; color: #000; } .hero { background: #00695c !important; } details > .quiz-a { display: block !important; } summary { display: none; } .card, .quiz-card { page-break-inside: avoid; box-shadow: none; } }
+  </style>
+  <link rel="stylesheet" href="../../pdf-mode.css">
+</head>
+<body>
+<nav id="brand-bar" style="max-width:848px;width:calc(100% - 32px);margin:0 auto;padding:14px 20px 0;display:flex;align-items:center;gap:14px;flex-wrap:wrap;font-family:'Pretendard','Noto Sans KR',sans-serif;"><a href="../../index.html" aria-label="aftermath — 갤러리 홈" style="line-height:0;flex-shrink:0;"><img src="../../assets/brand/wordmark.png" alt="aftermath" style="width:132px;height:auto;display:block;"></a><button class="gb-copy" type="button" style="min-height:38px;padding:7px 14px;border-radius:8px;border:1px solid #d0d7de;background:transparent;color:#57606a;font:inherit;font-size:0.88em;cursor:pointer;">🔗 링크 복사</button><style>.controls.hybrid-toolbar{margin-top:0!important}.katex-display{overflow-x:auto;overflow-y:hidden;padding:2px 0}.formula-box,.step-derive,.visual,.mini-ex{overflow-x:auto}table{display:block;overflow-x:auto;max-width:100%}body{overflow-wrap:break-word}body div{min-width:0}@media print{#brand-bar .gb-link,#brand-bar .gb-copy{display:none!important}#brand-bar{padding-top:0!important;margin-bottom:6px}#brand-bar img{width:104px!important}}</style><script>(function(){var b=document.querySelector('#brand-bar .gb-copy');if(!b)return;b.addEventListener('click',function(){var u=location.href,done=function(ok){var t=b.textContent;b.textContent=ok?'✅ 복사됨':'복사 실패';setTimeout(function(){b.textContent=t;},1600);};if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(u).then(function(){done(true);},function(){done(false);});}else{var ta=document.createElement('textarea');ta.value=u;ta.style.position='fixed';ta.style.opacity='0';document.body.appendChild(ta);ta.select();var ok=false;try{ok=document.execCommand('copy');}catch(e){}ta.remove();done(ok);}});})();</script></nav>
+
+
+  <div class="toolbar">
+    <a class="back" id="gallery-back" href="../../index.html">🏠 갤러리</a>
+    <button onclick="toggleDark()">🌙 다크모드</button>
+    <span class="spacer"></span>
+  </div>
+
+  <div class="hero">
+    <div class="tag">🎓 수학 교양 · 벡터</div>
+    <h1>화살표의 곱셈이 두 가지인 이유 — 내적과 외적의 탄생</h1>
+    <p class="sub">숫자 곱셈의 답은 언제나 하나지만, 방향을 가진 벡터는 왜 "내적"과 "외적"이라는
+      서로 전혀 다른 두 가지 곱셈을 쓸까? 19세기 사원수에서 갈라져 나온 두 연산의 이야기.</p>
+    <div class="video-card">
+      <a class="thumb" href="https://youtu.be/roiU9n2GhEw" target="_blank" rel="noopener">
+        <img src="https://img.youtube.com/vi/roiU9n2GhEw/hqdefault.jpg" alt="영상 썸네일" loading="lazy" />
+        <span class="play-icon">▶</span>
+      </a>
+      <div class="info">
+        <div class="v-title">화살표는 왜 곱하는 방법이 두 개일까? 내적과 외적의 비밀</div>
+        <div class="v-meta">📺 YouTube · 1:33 · 수학바보</div>
+        <a class="v-link" href="https://youtu.be/roiU9n2GhEw" target="_blank" rel="noopener">https://youtu.be/roiU9n2GhEw</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+
+    <div class="section-title">🎯 한눈에 보기</div>
+    <div class="card">
+      <ol class="summary-list">
+        <li>숫자 $2\times3=6$처럼 수의 곱셈은 답이 하나지만, 방향을 가진 벡터는 곱셈이 "내적"과
+          "외적" 두 가지로 나뉜다.</li>
+        <li>19세기 해밀턴이 만든 4차원 수 체계 사원수(quaternion)의 곱셈이 너무 복잡해서, 깁스(Gibbs)와
+          헤비사이드(Heaviside)가 스칼라가 나오는 부분과 벡터가 나오는 부분을 둘로 쪼갰다.</li>
+        <li>내적은 두 벡터가 "얼마나 같은 방향을 보는가"를 숫자(스칼라) 하나로 재는 곱셈이다.</li>
+        <li>외적은 두 벡터가 만드는 평면에 수직인 새로운 벡터를 만들어내는 곱셈이고, 그 크기는 두
+          벡터가 그리는 평행사변형의 넓이와 같다.</li>
+        <li>이 두 곱셈 없이는 3D 게임의 빛 반사·회전 계산도, 추천 알고리즘의 "취향이 비슷하다"는
+          판단(코사인 유사도)도 불가능하다.</li>
+      </ol>
+    </div>
+
+    <div class="section-title">💡 핵심 개념</div>
+    <div class="card">
+
+      <div class="step-row">
+        <div class="step-num">1</div>
+        <div class="step-body">
+          <span class="step-title">선수 지식 — 벡터란?</span>
+          <p>벡터는 크기와 방향을 함께 가진 양이다(화살표로 그린다). 이와 달리 길이, 온도, 개수처럼
+            방향이 없는 양을 스칼라라고 한다. 숫자(스칼라)의 곱셈은 늘 하나의 방식뿐이지만, "방향"이라는
+            정보가 하나 더 붙은 벡터는 그 방향을 어떻게 다루느냐에 따라 곱셈의 결과 자체가 완전히
+            다른 두 가지로 나뉜다.</p>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">2</div>
+        <div class="step-body">
+          <span class="step-title">사원수에서 갈라져 나온 두 곱셈 (역사)</span>
+          <p>1843년 아일랜드 수학자 해밀턴(Hamilton)은 복소수($a+bi$, 2차원)를 확장해 4차원 수인
+            사원수(quaternion, $a+bi+cj+dk$)를 만들었다. 두 "순수 벡터부분" 사원수(즉 $a=0$인 사원수,
+            오늘날의 3차원 벡터와 같은 역할)를 곱하면 결과에 스칼라 항과 벡터 항이 동시에 나오는데,
+            계산이 매우 복잡했다. 19세기 말 미국의 깁스(J. W. Gibbs)와 영국의 헤비사이드(O. Heaviside)가
+            이 사원수 곱셈을 "스칼라가 나오는 곱"과 "벡터가 나오는 곱"으로 독립시켜, 오늘날 쓰는
+            내적(dot product)과 외적(cross product)이 되었다.</p>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">3</div>
+        <div class="step-body">
+          <span class="step-title">내적 — "같은 방향으로 얼마나 가는가"</span>
+          <p>내적(스칼라곱)은 한 벡터를 다른 벡터 방향으로 투영한 그림자의 길이에, 그 다른 벡터의
+            길이를 곱한 값이다. 두 벡터 $\vec{a},\vec{b}$의 크기를 $|\vec a|,|\vec b|$, 사이각을
+            $\theta$라 하면 다음과 같이 정의된다. 결과가 스칼라(방향이 없는 숫자) 하나로 나온다는
+            점이 핵심이다.</p>
+        </div>
+      </div>
+      <div class="formula-box">$\vec a \cdot \vec b = |\vec a|\,|\vec b|\cos\theta$</div>
+      <div class="step-row">
+        <div class="step-body">
+          <p>두 벡터가 같은 방향이면 $\theta=0$이라 $\cos\theta=1$로 내적이 최대가 되고, 수직이면
+            $\theta=90^\circ$라 $\cos\theta=0$이 되어 내적이 0이 된다 — "얼마나 같은 방향을 향하는가"를
+            숫자 하나로 요약한 것이다.</p>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">4</div>
+        <div class="step-body">
+          <span class="step-title">외적 — "두 벡터가 만드는 넓이와 새 방향"</span>
+          <p>외적(벡터곱)은 두 벡터가 만드는 평면에 완전히 수직인 새로운 3차원 벡터를 만든다. 그
+            크기는 두 벡터가 그리는 평행사변형의 넓이와 같다.</p>
+        </div>
+      </div>
+      <div class="formula-box">$|\vec a \times \vec b| = |\vec a|\,|\vec b|\sin\theta$</div>
+      <div class="step-row">
+        <div class="step-body">
+          <p>두 벡터가 나란하면($\theta=0$ 또는 $180^\circ$) $\sin\theta=0$이라 외적이 0벡터가 된다 —
+            "넓이가 0인 평행사변형"이라는 뜻과 같다. 외적의 결과는 스칼라가 아니라 벡터라는 점이
+            내적과 결정적으로 다르다(외적은 한국 고교 교육과정에는 등장하지 않는, 3차원 공간에서만
+            정의되는 대학 수준 개념이다 — 이 자료는 수능 대비가 아니라 교양 소개임을 밝힌다).</p>
+        </div>
+      </div>
+
+      <div class="step-row">
+        <div class="step-num">5</div>
+        <div class="step-body">
+          <span class="step-title">지금 어디에 쓰이고 있나</span>
+          <p>3D 게임·그래픽에서 물체 표면에 빛이 어떻게 반사되는지, 캐릭터가 어떻게 회전하는지는
+            외적으로 계산된 "수직 방향"(법선 벡터)이 핵심 재료다. 한편 넷플릭스·유튜브 같은 추천
+            알고리즘이 "이 사용자와 취향이 비슷한 콘텐츠"를 찾을 때 쓰는 코사인 유사도도 결국
+            두 데이터 벡터의 내적을 각 벡터의 크기로 나눈 값이다 — 19세기 사원수에서 갈라져 나온
+            두 곱셈이 오늘날 그래픽·인공지능 기술의 토대가 된 셈이다.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="section-title">✏️ 직접 해보기</div>
+    <div class="quiz-card">
+      <div class="quiz-q">두 벡터의 크기가 각각 4, 5이고 사이각이 $60^\circ$일 때, 두 벡터의 내적을 구하면?</div>
+      <details><summary>풀이 보기</summary><div class="quiz-a">
+        $\vec a\cdot\vec b=|\vec a||\vec b|\cos\theta = 4\times5\times\cos60^\circ = 20\times\dfrac12=10$.
+      </div></details>
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-q">같은 두 벡터(크기 4, 5, 사이각 $60^\circ$)로 만들 수 있는 평행사변형의 넓이, 즉
+        외적의 크기는?</div>
+      <details><summary>풀이 보기</summary><div class="quiz-a">
+        $|\vec a\times\vec b| = |\vec a||\vec b|\sin\theta = 4\times5\times\sin60^\circ = 20\times\dfrac{\sqrt3}{2}=10\sqrt3$.
+        같은 두 벡터인데 내적(10, 방향 없는 숫자)과 외적의 크기($10\sqrt3$, 새 벡터의 길이)가
+        서로 다른 정보를 담고 있다는 점이 이 영상의 핵심이다.
+      </div></details>
+    </div>
+
+    <div class="section-title">❓ 복습 퀴즈</div>
+    <div class="quiz-card">
+      <div class="quiz-q">Q1. 벡터의 곱셈이 내적과 외적 두 가지로 나뉘게 된 역사적 출발점은 무엇인가?</div>
+      <details><summary>정답 보기</summary><div class="quiz-a">
+        해밀턴이 만든 4차원 수 체계인 사원수(quaternion). 사원수끼리의 곱셈이 너무 복잡해, 깁스와
+        헤비사이드가 그 안의 스칼라 부분과 벡터 부분을 따로 떼어내 오늘날의 내적·외적으로 만들었다.
+      </div></details>
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-q">Q2. 내적의 결과는 스칼라인가 벡터인가? 외적은?</div>
+      <details><summary>정답 보기</summary><div class="quiz-a">내적의 결과는 스칼라(방향이 없는 숫자), 외적의 결과는 벡터(방향과 크기를 모두 가진 양)다.</div></details>
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-q">Q3. 두 벡터가 서로 수직일 때 내적의 값은 얼마인가?</div>
+      <details><summary>정답 보기</summary><div class="quiz-a">0이다. $\theta=90^\circ$에서 $\cos\theta=0$이기 때문이다.</div></details>
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-q">Q4. 두 벡터가 서로 나란할 때(평행할 때) 외적의 크기는 얼마인가?</div>
+      <details><summary>정답 보기</summary><div class="quiz-a">0이다. $\theta=0^\circ$ 또는 $180^\circ$에서 $\sin\theta=0$이기 때문이며, 이는 두 벡터가
+        만드는 평행사변형의 넓이가 0이라는 뜻과 같다.</div></details>
+    </div>
+    <div class="quiz-card">
+      <div class="quiz-q">Q5. 추천 알고리즘이 "취향이 비슷한 콘텐츠"를 찾을 때 쓰는 코사인 유사도는
+        내적·외적 중 무엇에 바탕을 두는가?</div>
+      <details><summary>정답 보기</summary><div class="quiz-a">내적이다. 두 데이터 벡터의 내적을 각 벡터 크기의 곱으로 나눈 값이 코사인 유사도이며,
+        "두 벡터가 얼마나 같은 방향을 향하는가"를 측정한다는 내적의 의미를 그대로 활용한다.</div></details>
+    </div>
+
+    <div class="section-title">📌 기억할 것</div>
+    <div class="flash-grid">
+      <div class="flash-card"><div class="fc-term">사원수 (quaternion)</div>해밀턴이 만든 4차원 수 체계. 사원수 곱셈에서 스칼라 부분과 벡터 부분을
+        쪼갠 것이 내적·외적의 기원.</div>
+      <div class="flash-card"><div class="fc-term">내적 (dot product)</div>$\vec a\cdot\vec b=|\vec a||\vec b|\cos\theta$. 결과는 스칼라. "같은 방향으로 얼마나
+        가는가"를 측정.</div>
+      <div class="flash-card"><div class="fc-term">외적 (cross product)</div>$|\vec a\times\vec b|=|\vec a||\vec b|\sin\theta$. 결과는 벡터. 두 벡터가 만드는
+        평행사변형의 넓이가 크기가 된다.</div>
+      <div class="flash-card"><div class="fc-term">투영 (projection)</div>한 벡터를 다른 벡터의 방향으로 "그림자"처럼 드리운 길이. 내적의 기하적
+        의미.</div>
+      <div class="flash-card"><div class="fc-term">코사인 유사도</div>두 벡터의 내적을 각 벡터 크기의 곱으로 나눈 값. 추천 알고리즘에서 "취향이
+        비슷한 정도"를 재는 데 쓰인다.</div>
+    </div>
+
+    <div class="section-title">📚 참고 자료</div>
+    <div class="card">
+      <ul class="ref-list">
+        <li>W. R. Hamilton, 사원수(quaternion) 체계, 1843년 발견</li>
+        <li>J. W. Gibbs, O. Heaviside — 19세기 말 벡터 해석학(vector analysis)으로 사원수 곱셈을
+          내적·외적으로 분리</li>
+        <li>영상: "화살표는 왜 곱하는 방법이 두 개일까? 내적과 외적의 비밀" — 수학바보 (YouTube Shorts)</li>
+      </ul>
+    </div>
+
+    <div class="review-box">
+      <div class="rv-title">✅ 안내</div>
+      <p>이 자료는 한국 고1~고3 수능 교육과정 단원(대수·미적분Ⅰ·확률과통계)에 대응되지 않는
+      "교양" 심화 콘텐츠입니다. 평면벡터의 내적은 선택과목 "기하"에서 다루지만, 외적(벡터곱)과
+      사원수는 한국 고교 교육과정 어디에도 포함되지 않는 대학 수준 개념입니다. 수능 대비 자료가
+      아니며, 짧은 영상(1분 33초)의 자막·설명을 기초로 AI가 정리했습니다.</p>
+    </div>
+
+  </div>
+
+  
+<!--REL_START--><div class="related-box" id="related-box" style="max-width:848px;width:calc(100% - 32px);margin:26px auto 0;padding:14px 20px;background:#e3f2fd;border:1px solid #e0e0e0;border-radius:10px;font-size:.95em;font-family:'Pretendard','Noto Sans KR',sans-serif;"><div class="rb-title" style="font-weight:700;margin-bottom:6px;">🔗 관련 자료</div><a href="../../고2/수학II-함수의극한/20261204_0으로나누기불능과부정_eI_guyFi.html">0으로 나누면 안 되는 이유 — 1÷0 불능과 0÷0 부정 (수학Ⅱ) (guyFi)</a></div><!--REL_END-->
+<footer>
+    생성일 2026-12-07 · 영상 출처: <a href="https://youtu.be/roiU9n2GhEw" style="color:var(--primary)">수학바보</a><br>
+    AI가 영상 자막·설명을 기초로 자동 생성한 교양 정리자료입니다. · 단축키 <kbd>D</kbd> 다크모드
+  </footer>
+
+  <button id="scrollTopBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" title="맨 위로">↑</button>
+
+  <script>
+    function toggleDark() { document.body.classList.toggle('dark'); }
+    window.addEventListener('scroll', () => {
+      document.getElementById('scrollTopBtn').style.display = window.scrollY > 400 ? 'block' : 'none';
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'INPUT' || e.target.tagName === 'TEXTAREA') return;
+      if (e.key === 'd' || e.key === 'D') toggleDark();
+    });
+  </script>
+  <script defer src="../../pdf-mode.js"></script>
+</body>
+</html>
